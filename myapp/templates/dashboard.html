@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f5f7fa;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 20%;
+            background: linear-gradient(180deg, #2c3e50, #1a2530);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .nav-links li {
+            margin: 5px 15px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #b3b3b3;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-links a.active {
+            background-color: #3498db;
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-links i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+        }
+
+        .content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .content h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+
+            .nav-links {
+                display: flex;
+                padding: 10px 0;
+                overflow-x: auto;
+            }
+
+            .nav-links li {
+                flex: 1;
+                min-width: 120px;
+                margin: 0 5px;
+            }
+
+            .logo h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .nav-links li {
+                margin: 5px 10px;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" style="position: fixed; height: 100vh;">
+        <div class="logo">
+            <h2>Dashboard</h2>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="#"  data-page="dashboard">
+                    <i>📊</i> Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="../contactdash" data-page="contact">
+                    <i>📞</i> Contact Us
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="register">
+                    <i>👥</i> Register Users
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="order">
+                    <i>📦</i> Order
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" style="width: 80%;margin-left: 20%;">
+        <div class="header">
+            <h1 id="page-title">
+              {% block title %}Dashboard{% endblock %}
+            </h1>
+            
+        </div>
+        <div class="content">
+          {% block content %}
+            <h2 id="content-title">Welcome to Dashboard</h2>
+            <p id="content-text">Select a menu item from the sidebar to view different sections.</p>
+          {% endblock %}
+        </div>
+
+        <div>
+          {% block abhay %}
+
+          {% endblock %}
+        </div>
+
+    </main>
+
+    <!-- <script>
+        // Get all navigation links
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const pageTitle = document.getElementById('page-title');
+        const contentTitle = document.getElementById('content-title');
+        const contentText = document.getElementById('content-text');
+
+        // Content for each page
+        // const pageContent = {
+        //     dashboard: {
+        //         title: "Dashboard",
+        //         contentTitle: "Welcome to Dashboard",
+        //         contentText: "This is your main dashboard. Here you can see an overview of your activities, statistics, and important information at a glance."
+        //     },
+        //     contact: {
+        //         title: "Contact Us",
+        //         contentTitle: "Get in Touch",
+        //         contentText: "Have questions or need support? Reach out to us through our contact form, email, or phone. We're here to help you with any inquiries."
+        //     },
+        //     register: {
+        //         title: "Register Users",
+        //         contentTitle: "User Registration",
+        //         contentText: "Manage user registrations, view user profiles, and handle account creation processes. You can add new users or edit existing ones here."
+        //     },
+        //     order: {
+        //         title: "Order",
+        //         contentTitle: "Order Management",
+        //         contentText: "View and manage all your orders. Track order status, process new orders, and handle customer requests related to their purchases."
+        //     }
+        // };
+
+        // Add click event listeners to all navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                navLinks.forEach(item => item.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Get the page identifier
+                const page = this.getAttribute('data-page');
+                
+                // Update page content
+                if (pageContent[page]) {
+                    pageTitle.textContent = pageContent[page].title;
+                    contentTitle.textContent = pageContent[page].contentTitle;
+                    contentText.textContent = pageContent[page].contentText;
+                }
+            });
+        });
+    </script> -->
+</body>
+</html>

@@ -1,0 +1,288 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Contact Us Data{% endblock %}
+
+{% block content %}
+  
+    <!-- Data Table -->
+    <div class="table-container" >
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for x in data %}
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{x.name}}</td>
+            <td>{{x.email}}</td>
+            <td>{{x.number}}</td>
+            <td>{{x.message}}</td>
+            <td><span class="status status-pending">Pending</span></td>
+            <td>
+              <button class="action-btn view-btn">View</button>
+              <button class="action-btn edit-btn">Edit</button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+<style>
+  .status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+
+  .status-resolved {
+    background-color: #d1ecf1;
+    color: #0c5460;
+  }
+
+  .status-urgent {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+  /* Table Styles */
+  .table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  .data-table th {
+    background-color: #3498db;
+    color: white;
+    text-align: left;
+    padding: 12px 15px;
+    font-weight: 600;
+  }
+
+  .data-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .data-table tr:nth-child(even) {
+    background-color: #f8f9fa;
+  }
+
+  .data-table tr:hover {
+    background-color: #f1f8ff;
+  }
+
+  
+
+  .action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+  }
+
+  .view-btn {
+    background-color: #3498db;
+    color: white;
+  }
+
+  .view-btn:hover {
+    background-color: #2980b9;
+  }
+
+  .edit-btn {
+    background-color: #f39c12;
+    color: white;
+  }
+
+  .edit-btn:hover {
+    background-color: #e67e22;
+  }
+
+  .delete-btn {
+    background-color: #e74c3c;
+    color: white;
+  }
+
+  /* Search and Filter */
+  .table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .search-box input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+  }
+
+  .filter-options {
+    display: flex;
+    gap: 10px;
+  }
+
+  .filter-options select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+
+  .filter-options select:focus {
+    outline: none;
+    border-color: #3498db;
+  }
+
+  /* Mobile Responsive Styles */
+  @media (max-width: 768px) {
+    .table-controls {
+      flex-direction: column;
+    }
+
+    .search-box {
+      min-width: 100%;
+    }
+
+    .data-table {
+      font-size: 0.9rem;
+    }
+
+    .data-table th, 
+    .data-table td {
+      padding: 8px 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .data-table {
+      font-size: 0.8rem;
+    }
+
+    .action-btn {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      margin-bottom: 5px;
+    }
+
+    .filter-options {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .filter-options select {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // Simple search functionality
+  document.getElementById('search-input').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const rows = document.querySelectorAll('.data-table tbody tr');
+    
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      if (text.includes(searchTerm)) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  });
+
+  // Status filter functionality
+  document.getElementById('status-filter').addEventListener('change', function() {
+    const status = this.value;
+    const rows = document.querySelectorAll('.data-table tbody tr');
+    
+    rows.forEach(row => {
+      const rowStatus = row.querySelector('.status').textContent.toLowerCase();
+      if (status === 'all' || rowStatus === status) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  });
+
+  // Date filter functionality
+  document.getElementById('date-filter').addEventListener('change', function() {
+    const order = this.value;
+    const tbody = document.querySelector('.data-table tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    
+    rows.sort((a, b) => {
+      const dateA = new Date(a.cells[6].textContent);
+      const dateB = new Date(b.cells[6].textContent);
+      
+      return order === 'newest' ? dateB - dateA : dateA - dateB;
+    });
+    
+    // Remove existing rows
+    rows.forEach(row => tbody.removeChild(row));
+    
+    // Add sorted rows
+    rows.forEach(row => tbody.appendChild(row));
+  });
+
+  // Action button handlers
+  document.querySelectorAll('.view-btn').forEach(button => {
+    button.addEventListener('click', function() {
+      const row = this.closest('tr');
+      const name = row.cells[1].textContent;
+      alert(`Viewing details for: ${name}`);
+    });
+  });
+
+  document.querySelectorAll('.edit-btn').forEach(button => {
+    button.addEventListener('click', function() {
+      const row = this.closest('tr');
+      const name = row.cells[1].textContent;
+      alert(`Editing contact: ${name}`);
+    });
+  });
+</script>
+{% endblock %}

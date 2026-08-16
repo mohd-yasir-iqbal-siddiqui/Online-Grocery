@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+    <!-- Contact Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2 class="fw-bold text-success mb-4">Get in Touch</h2>
+                    <p class="lead">Have questions, feedback, or special requests? Reach out to us!</p>
+
+                    <div class="contact-info mt-5">
+                        <div class="d-flex mb-4">
+                            <div
+                                class="icon-box bg-success bg-opacity-10 text-success rounded-circle me-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt fa-lg"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Our Location</h5>
+                                <p class="text-muted mb-0">Integral University, Lucknow</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-4">
+                            <div
+                                class="icon-box bg-success bg-opacity-10 text-success rounded-circle me-4 flex-shrink-0">
+                                <i class="fas fa-phone fa-lg"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Call Us</h5>
+                                <p class="text-muted mb-0">+91-6386710148</p>
+                                <p class="text-muted mb-0">Mon-Fri: 8AM - 6PM</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-4">
+                            <div
+                                class="icon-box bg-success bg-opacity-10 text-success rounded-circle me-4 flex-shrink-0">
+                                <i class="fas fa-envelope fa-lg"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Email Us</h5>
+                                <p class="text-muted mb-0">mohdyasiriqbal@outlook.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-media mt-5">
+                        <h5 class="fw-bold mb-3">Follow Us</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="icon-box bg-success bg-opacity-10 text-success rounded-circle">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="icon-box bg-success bg-opacity-10 text-success rounded-circle">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="icon-box bg-success bg-opacity-10 text-success rounded-circle">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="icon-box bg-success bg-opacity-10 text-success rounded-circle">
+                                <i class="fab fa-pinterest"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4 p-md-5">
+                            <h3 class="fw-bold text-success mb-4">Send Us a Message</h3>
+                            <form method="post" action="../contact_code/">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" name="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" name="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" name="subject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" name="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success px-4 py-2">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section
+    <section class="py-0">
+        <div class="container-fluid px-0">
+            <div class="ratio ratio-21x9">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215573291234!2d-73.9878449241646!3d40.7484409713896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1687897721919!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-success">Frequently Asked Questions</h2>
+                <p class="lead">Find answers to common questions</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne">
+                                    How do I place an order?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can place an order through our website by browsing our products, adding items to
+                                    your cart, and proceeding to checkout. You'll need to create an account or check out
+                                    as a guest.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo">
+                                    What are your delivery hours?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We deliver from 8AM to 8PM, seven days a week. You can select your preferred
+                                    delivery time slot during checkout.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree">
+                                    Is there a minimum order amount?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, we have a minimum order amount of $25 for delivery. This helps us maintain
+                                    efficient delivery operations while keeping costs reasonable.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour">
+                                    How do I know your products are organic?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    All our products come from certified organic farms. We work directly with farmers
+                                    and can provide certification documents for any product upon request.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive">
+                                    What if I'm not satisfied with my order?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Customer satisfaction is our top priority. If you're not completely satisfied with
+                                    any item in your order, please contact us within 24 hours of delivery for a refund
+                                    or replacement.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
